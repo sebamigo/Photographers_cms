@@ -1,0 +1,18 @@
+{
+    "compilerOptions": {
+        "esModuleInterop": true,
+        "lib": ["dom", "es2018"],
+        "baseUrl": ".",
+        "paths": {
+            "@helpers/*": [
+                "./src/helpers/js/*"
+            ],
+            "@model/*": [
+                "./src/helpers/js/model/*"
+            ]
+        },
+        "typeRoots": [
+            "./node_modules/@types"
+        ],
+    }
+}

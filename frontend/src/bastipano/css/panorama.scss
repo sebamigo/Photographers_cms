@@ -1,0 +1,280 @@
+@import '../../../node_modules/@fontsource-variable/josefin-sans/index.css';
+
+.panorama-control {
+    margin-bottom: 20px;
+    padding: 25px 25px;
+    background-color: var(--dca-white);
+    box-shadow: 0 0 5px 0 rgba(0,0,0,.2);
+}
+
+.panorama-hotspot {
+    align-items: center;
+    display: inline-flex;
+    background-color: #fff;
+    border-radius: 30px;
+    color: #000;
+    cursor: pointer;
+    height: 30px;
+    justify-content: center;
+    width: 30px;
+}
+#cursor {
+    width: 30px;
+    height: 30px;
+    background-image: url("cursor.svg");
+    background-size: cover;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -25%);
+    pointer-events: none; /* damit der Cursor nicht interaktiv ist */
+    z-index: 9999;
+}
+
+.pnlm-hotspot span {
+    white-space: nowrap;
+}
+
+.pnlm-hotspot.pnlm-north {
+    background-position: 0px 0px;
+    background-size: cover;
+    background-image: url("north.svg");
+    background-color: #ffffff56;
+}
+
+.pnlm-hotspot.pnlm-start {
+    background-position: 2px 0px;
+    background-size: cover;
+    background-image: url("start.svg");
+    background-color: #ffffff56;
+}
+
+.pnlm-controls-container {
+    display: none;
+}
+.pnlm-title-box {
+    display: none;
+}
+
+.bastipano {
+    position:relative;
+}
+
+.bastipano h1, .bastipano h2, .bastipano h3, .bastipano h4, .bastipano h5, .bastipano h6, .bastipano p, .bastipano a, .bastipano input, .bastipano button, .bastipano div {
+    font-family: 'Josefin Sans Variable', sans-serif;
+    color: #47484B;
+    font-size: medium;
+    font-weight: normal;
+}
+
+.bastipano a {
+    text-decoration: none;
+}
+
+.bastipano #titleBar {
+    position: absolute;
+    background-color: rgb(221, 225, 231);
+    background-color: rgba(221, 225, 231, 0.8);
+    top: 0px;
+    left: 40px;
+    right: 40px;
+    height: 40px;
+    text-align: center;
+    z-index: 2;
+}
+
+.bastipano #titleBar .sceneName {
+    width: 100%;
+    line-height: 30px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -moz-user-select: text;
+    -webkit-user-select: text;
+    -ms-user-select: text;
+    user-select: text;
+}
+
+.bastipano #fullscreenToggle {
+    display: block;
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    background-color: rgb(171, 184, 195);
+    background-color: rgba(171, 184, 195, 0.8);
+    z-index: 2;
+}
+.bastipano #fullscreenToggle:hover {
+    background-color: rgb(190, 204, 216);
+    background-color: rgba(190, 204, 216, 0.8);
+}
+
+.bastipano #fullscreenToggle .icon {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 30px;
+    height: 30px;
+}
+
+
+.bastipano #fullscreenToggle.enabled .icon.off {
+    display: none;
+}
+.bastipano #fullscreenToggle.enabled .icon.on {
+    display: block;
+}
+.bastipano #fullscreenToggle .icon.off {
+    display: block;
+}
+.bastipano #fullscreenToggle .icon.on {
+    display: none;
+}
+
+.bastipano #sceneListToggle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    background-color: rgb(171, 184, 195);
+    background-color: rgba(171, 184, 195, 0.8);
+    z-index: 2;
+}
+.bastipano #sceneListToggle:hover {
+    background-color: rgb(190, 204, 216);
+    background-color: rgba(190, 204, 216, 0.8);
+}
+.bastipano #sceneListToggle .icon {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 30px;
+    height: 30px;
+}
+.bastipano #sceneListToggle.enabled .icon.off {
+    display: none;
+}
+.bastipano #sceneListToggle.enabled .icon.on {
+    display: block;
+}
+.bastipano #sceneListToggle .icon.off {
+    display: block;
+}
+.bastipano #sceneListToggle .icon.on {
+    display: none;
+}
+
+.bastipano #sceneList.enabled {
+    transform: scaleX(1);
+}
+
+.bastipano #sceneList {
+    position: absolute;
+    top: 0;
+    left: 0px;
+    padding-top: 40px;
+    width: 220px;
+    max-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    transform-origin: left center;
+    transform: scaleX(0);
+    transition: transform 0.5s ease-in-out;
+    z-index: 2;
+}
+
+.bastipano #sceneList .scene:hover {
+    background-color: rgb(171, 184, 195);
+    background-color: rgba(171, 184, 195, 0.8);
+}
+
+.bastipano #sceneList .scenes {
+    width: 100%;
+    background-color: rgb(221, 225, 231);
+    background-color: rgba(221, 225, 231, 0.8);
+    margin: 0px;
+    padding-inline-start: 0px;
+    border: 0;
+}
+
+.bastipano #sceneList .scene.current {
+    background-color: rgb(171, 184, 195);
+    background-color: rgba(171, 184, 195, 0.8);
+}
+
+.bastipano #sceneList .scene {
+    display: block;
+    width: 100%;
+    height: 30px;
+}
+
+.bastipano #sceneList .scene li {
+    border: 0;
+}
+
+.bastipano #sceneList .scene .text {
+    width: 100%;
+    height: 100%;
+    padding: 0 15px;
+    line-height: 30px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #47484B;
+    font-size: small;
+    font-weight: normal;
+}
+
+div.pnlm-tooltip span {
+    visibility: visible;
+    position: absolute;
+    border-radius: 3px;
+    background-color: #dde1e7cc;
+    color: #47484B;
+    text-align: center;
+    max-width: 200px;
+    padding: 5px 10px;
+    margin-left: 35px !important;
+    margin-top: -2px !important;
+    cursor: default;
+
+    opacity: 0;
+
+    -ms-transform: translateX(-8px);
+    -webkit-transform: translateX(-8px);
+    transform: translateX(-8px);
+
+    -webkit-transition: -ms-transform 0.3s,
+                        -webkit-transform 0.3s,
+                        transform 0.3s,
+                        opacity 0.3s;
+    transition: -ms-transform 0.3s,
+                -webkit-transform 0.3s,
+                transform 0.3s,
+                opacity 0.3s;
+}
+
+div.pnlm-tooltip:hover span {
+    visibility: visible;
+    opacity: 1;
+    -ms-transform: translateX(0);
+    -webkit-transform: translateX(0);
+    transform: translateX(0);
+}
+
+div.pnlm-tooltip:hover span:after {
+    visibility: hidden;
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-width: 10px;
+    border-style: solid;
+    border-color: #abb8c3cc transparent transparent transparent;
+    bottom: -20px;
+    left: -10px;
+    margin: 0 50%;
+}

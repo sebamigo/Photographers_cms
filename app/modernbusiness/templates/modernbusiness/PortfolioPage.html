@@ -1,0 +1,52 @@
+{% extends './Base.html' %}
+{% load cms_tags menu_tags sekizai_tags djangocms_alias_tags %}
+{% load static %}
+
+{% block "page_attributes" %}
+  <link rel="icon" type="image/x-icon" href="{% static '/assets/favicon.png' %}" />
+  <meta name="description" content="{% page_attribute 'meta_description' %}" />
+  <title>{% page_attribute 'page_title' %}</title>
+{% endblock %}
+
+{% block "extended_css" %}
+  <link href="{% static 'modernbusiness/css/subpage.css' %}" rel="stylesheet" />
+{% endblock %}
+{% block header %}
+    {% static_alias 'header_subpage' %}
+{% endblock header %}
+{% block main %}
+
+    <section>
+        <div class="container mt-5">
+            <div class="row d-flex justify-content-around">
+                <div class="col-sm-12 col-md-8">
+                    <div id="carouselControls" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                          {% placeholder 'carousel_images'%}
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselControls" data-bs-slide="prev">
+                          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                          <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselControls" data-bs-slide="next">
+                          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                          <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    {% placeholder carousel_caption %}
+                </div>
+                <div class="col-sm-12 col-md-4">
+                    <div class="container ps-0 pe-0">
+                        {% placeholder portfolio_right %}
+                    </div>
+                </div>
+            </div>
+            {% placeholder content %}
+        </div>
+        <div class="bg-light">
+          <div class="container py-4">
+            {% placeholder more %}
+          </div>
+        </div>
+    </section>
+{% endblock main %}

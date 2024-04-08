@@ -1,0 +1,100 @@
+{
+    "copyFiles": [
+        {
+            "$module_name": "lightbox2 - js",
+            "from": {
+                "default": "../../node_modules/lightbox2/dist/js/lightbox.min.js"
+            },
+            "to": "../../dist/modules/lightbox2/js/lightbox.min.js"
+        },
+        {
+            "$module_name": "lightbox2 - images",
+            "from": {
+                "default": "../../node_modules/lightbox2/dist/images/*"
+            },
+            "to": "../../dist/modules/lightbox2/images/"
+        },
+        {
+            "$module_name": "lightbox2 - css",
+            "from": {
+                "default": "../../node_modules/lightbox2/dist/css/lightbox.min.css"
+            },
+            "to": "../../dist/modules/lightbox2/css/lightbox.min.css"
+        },
+
+        {
+            "$module_name": "jquery - js",
+            "from": {
+                "default": "../../node_modules/jquery/dist/jquery.min.js"
+            },
+            "to": "../../dist/modules/jquery/jquery.min.js"
+        },
+
+        {
+            "$module_name": "jquery Sortable - js",
+            "from": {
+                "default": "../../node_modules/jquery-sortablejs/jquery-sortable.js"
+            },
+            "to": "../../dist/modules/jquery-sortablejs/jquery-sortable.js"
+        },
+
+        {
+            "$module_name": "Sortable - js",
+            "from": {
+                "default": "../../node_modules/sortablejs/Sortable.min.js"
+            },
+            "to": "../../dist/modules/sortablejs/sortable.min.js"
+        },
+
+        {
+            "$module_name": "bootstrap - js",
+            "from": {
+                "default": "../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+            },
+            "to": "../../dist/modules/bootstrap/js/bootstrap.bundle.min.js"
+        },
+        {
+            "$module_name": "bootstrap - css",
+            "from": {
+                "default": "../../node_modules/bootstrap/dist/css/bootstrap.min.css"
+            },
+            "to": "../../dist/modules/bootstrap/css/bootstrap.min.css"
+        },
+        
+        {
+            "$module_name": "bootstrap-icons - font",
+            "from": {
+                "default": "../../node_modules/bootstrap-icons/font/**/*"
+            },
+            "to": "../../dist/modules/bootstrap-icons/font/"
+        },
+        {
+            "$module_name": "bootstrap-icons - icons",
+            "from": {
+                "default": "../../node_modules/bootstrap-icons/icons/**/*"
+            },
+            "to": "../../dist/modules/bootstrap-icons/icons/"
+        },
+        {
+            "$module_name": "Pannellum - css",
+            "from": {
+                "default": "../../node_modules/pannellum/build/pannellum.css"
+            },
+            "to": "../../dist/modules/pannellum/pannellum.css"
+        },
+        {
+            "$module_name": "Pannellum - js",
+            "from": {
+                "default": "../../node_modules/pannellum/build/pannellum.js"
+            },
+            "to": "../../dist/modules/pannellum/pannellum.js"
+        },
+        {
+            "$module_name": "lightgallery - css",
+            "from": {
+                "default": "../../node_modules/lightgallery/css/lightgallery-bundle.min.css"
+            },
+            "to": "../../dist/modules/lightgallery/css/lightgallery-bundle.min.css"
+        }
+    ]
+}

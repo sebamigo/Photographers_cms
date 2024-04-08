@@ -1,0 +1,54 @@
+<div class="gallerydrop min-vh-100 mt-4">
+    <div class="container">
+        <h2>{{ object.title }}</h2>
+        <p class="hint">{{ object.description }}</p>
+    </div>
+    <div class="container control p-3 mt-5">
+        <div class="row row-cols-1 row-cols-md-3 py-2 justify-content-center px-4">
+            <div class="row row-cols-1">
+                <button id="savebutton" type="button" class="btn btn-outline-primary">Speichern</button>
+                <div id="editedmsg" class="text-center">
+                </div>
+            </div>
+            <div class="text-center">
+                <p class="my-2"><span class="countmsg"></span> Bilder ausgewählt</p>
+            </div>
+            <button id="sendbutton" type="button" class="btn btn-success">Auswahl einreichen</button>
+        </div>
+        <hr/>
+        <div id="imagefilter" class="filter">
+            <span class="fw-light">Filter:</span>
+            <div class="btn-group">
+                <button type="button" gd-filter="YE" class="gallerydrop-btn btn btn-outline-success fw-normal"><i class="bi bi-flag"></i> Ja</button>
+                <button type="button" gd-filter="MA" class="gallerydrop-btn btn btn-outline-warning fw-normal"><i class="bi bi-flag"></i> Vielleicht</button>
+                <button type="button" gd-filter="NO" class="gallerydrop-btn btn btn-outline-danger fw-normal"><i class="bi bi-flag"></i> Nein</button>
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3" id="gallery">
+        </div>
+    </div>
+</div>
+<div id="sendingConfirmationModal" class="modal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+        <div class="modal-header">
+            <h5 class="modal-title">Auswahl bestätigen</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+            <p>
+            Möchten Sie die aktuelle Auswahl an Bildern einreichen?<br/>
+            Nachdem Sie die Auswahl bestätigt haben, ist es nicht mehr möglich diese nochmal anzupassen.
+        </p>
+        <p>Sie haben <span class="countmsg"></span> Bilder ausgewählt</p>
+        <p><strong>Bitte beachten Sie, dass die Auswahl nur einmalig eingereicht werden kann.</strong></p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Auswahl weiter anpassen</button>
+            <button id="sendbuttonconfirmed" type="button" class="btn btn-primary">Auswahl einreichen</button>
+        </div>
+        </div>
+    </div>
+</div>

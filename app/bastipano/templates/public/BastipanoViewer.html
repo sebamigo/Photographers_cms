@@ -1,0 +1,59 @@
+{% load static djangocms_alias_tags %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Bastipano - {{ panorama.title }}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <link rel="icon" href="{% static 'assets/faviconBastipano.png' %}" type="image/x-icon">
+        <link href="{% static 'modules/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" />
+        <link href="{% static 'modules/pannellum/pannellum.css' %}" rel="stylesheet" />
+        <link href="{% static 'bastipano/css/panorama.css' %}" rel="stylesheet" />
+
+        <script src="{% static 'modules/jquery/jquery.min.js' %}"></script>
+        <script src ="{% static 'bastipano/js/Bastipano.js' %}"></script>
+        <script>
+            const PANORAMA = (JSON.parse("{{ panorama.get_data_as_json|escapejs }}"));
+            PANORAMA["panoramaRooms"] = [];
+            {% for room in panorama.panorama_rooms.all %}
+                var room = JSON.parse("{{ room.get_data_as_json|escapejs }}");
+                room["panoramaHotSpots"] = [];
+                {% for hotspot in room.hotspots.all %}
+                    room["panoramaHotSpots"].push(JSON.parse("{{ hotspot.get_data_as_json|escapejs }}"));
+                {% endfor %}
+                PANORAMA["panoramaRooms"].push(room);
+            {% endfor %}
+            const PANORAMA_CONFIG = {
+                html_strings: {
+                    titleBar_container: "#titleBar",
+                    scenelist_container: "#sceneList",
+                    scenelist_toggle: "#sceneListToggle",
+                    fullscreen_toggle: "#fullscreenToggle",
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <main>
+            <div class="bastipano vh-100">
+                <div id="panorama" style="height:100%">
+                    <div id="sceneList" class="">
+                        <ul class="scenes">
+                        </ul>
+                    </div>
+                    <a href="javascript:void(0)" id="sceneListToggle" class="">
+                        <img class="icon off" src="{% static 'assets/expand.png' %}">
+                        <img class="icon on" src="{% static 'assets/collapse.png' %}">
+                    </a>
+                    <div id="titleBar">
+                        <h1 class="sceneName pt-2"></h1>
+                    </div>
+                    <a href="javascript:void(0)" id="fullscreenToggle">
+                        <img class="icon off" src="{% static 'assets/fullscreen.png' %}">
+                        <img class="icon on" src="{% static 'assets/windowed.png' %}">
+                    </a>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

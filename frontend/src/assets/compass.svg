@@ -1,0 +1,8 @@
+<svg viewBox="0 0 48 48" width="100%" height="100%">
+    <circle stroke="currentColor" fill="transparent" cx="24" cy="24" r="12" stroke-width="24"
+        stroke-dasharray="19 60" stroke-dashoffset="111">
+    </circle>
+    <circle stroke="currentColor" fill="transparent" cx="24" cy="24" r="22.5" stroke-width="3" stroke-dasharray=""
+        stroke-dashoffset="">
+    </circle>
+</svg>

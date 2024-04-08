@@ -1,0 +1,11 @@
+<div class="form-group">
+    <div class="input-group has-validation">
+        <div class="bg-white d-flex flex-wrap align-items-center">
+            <img src="{{ image }}" alt="captcha" class="{{ id_prefix }}_captcha" />
+        </div>
+        {% include "django/forms/widgets/multiwidget.html" %}
+        <div class="invalid-feedback">
+            Der Code wurde nicht korrekt eingegeben.
+        </div>
+    </div>
+</div>

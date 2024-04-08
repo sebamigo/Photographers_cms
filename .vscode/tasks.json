@@ -1,0 +1,472 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Django: Run",
+            "type": "process",
+            "options": {
+                "env": {
+                    "DEBUG": "1",
+                    "SECRET_KEY": "verysecretkey",
+                    "DJANGO_ALLOWED_HOSTS": "localhost 127.0.0.1 [::1]",
+                    "DJANGO_CSRF_TRUSTED_ORIGINS": "http://localhost:1337",
+                    "SQL_ENGINE": "django.db.backends.sqlite3",
+                    "SQL_DATABASE": "db.sqlite3",
+                    "SQL_USER": "",
+                    "SQL_PASSWORD": "",
+                    "SQL_HOST": "",
+                    "SQL_PORT": "",
+                    "DATABASE": ""
+                }
+            },
+            "command": "${command:python.interpreterPath}",
+            "args": [
+                "${workspaceFolder}/app/manage.py",
+                "runserver"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Django: Migrate",
+            "type": "process",
+            "options": {
+                "env": {
+                    "DEBUG": "1",
+                    "SECRET_KEY": "verysecretkey",
+                    "DJANGO_ALLOWED_HOSTS": "localhost 127.0.0.1 [::1]",
+                    "DJANGO_CSRF_TRUSTED_ORIGINS": "http://localhost:1337",
+                    "SQL_ENGINE": "django.db.backends.sqlite3",
+                    "SQL_DATABASE": "db.sqlite3",
+                    "SQL_USER": "",
+                    "SQL_PASSWORD": "",
+                    "SQL_HOST": "",
+                    "SQL_PORT": "",
+                    "DATABASE": ""
+                }
+            },
+            "command": "${command:python.interpreterPath}",
+            "args": [
+                "${workspaceFolder}/app/manage.py",
+                "migrate"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Django: Make Migrations",
+            "type": "process",
+            "options": {
+                "env": {
+                    "DEBUG": "1",
+                    "SECRET_KEY": "verysecretkey",
+                    "DJANGO_ALLOWED_HOSTS": "localhost 127.0.0.1 [::1]",
+                    "DJANGO_CSRF_TRUSTED_ORIGINS": "http://localhost:1337",
+                    "SQL_ENGINE": "django.db.backends.sqlite3",
+                    "SQL_DATABASE": "db.sqlite3",
+                    "SQL_USER": "",
+                    "SQL_PASSWORD": "",
+                    "SQL_HOST": "",
+                    "SQL_PORT": "",
+                    "DATABASE": ""
+                }
+            },
+            "command": "${command:python.interpreterPath}",
+            "args": [
+                "${workspaceFolder}/app/manage.py",
+                "makemigrations"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Django: Open Shell",
+            "type": "process",
+            "options": {
+                "env": {
+                    "DEBUG": "1",
+                    "SECRET_KEY": "verysecretkey",
+                    "DJANGO_ALLOWED_HOSTS": "localhost 127.0.0.1 [::1]",
+                    "DJANGO_CSRF_TRUSTED_ORIGINS": "http://localhost:1337",
+                    "SQL_ENGINE": "django.db.backends.sqlite3",
+                    "SQL_DATABASE": "db.sqlite3",
+                    "SQL_USER": "",
+                    "SQL_PASSWORD": "",
+                    "SQL_HOST": "",
+                    "SQL_PORT": "",
+                    "DATABASE": ""
+                }
+            },
+            "command": "${command:python.interpreterPath}",
+            "args": [
+                "${workspaceFolder}/app/manage.py",
+                "shell"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Django: Collectstatic",
+            "type": "process",
+            "options": {
+                "env": {
+                    "DEBUG": "1",
+                    "SECRET_KEY": "verysecretkey",
+                    "DJANGO_ALLOWED_HOSTS": "localhost 127.0.0.1 [::1]",
+                    "DJANGO_CSRF_TRUSTED_ORIGINS": "http://localhost:1337",
+                    "SQL_ENGINE": "django.db.backends.sqlite3",
+                    "SQL_DATABASE": "db.sqlite3",
+                    "SQL_USER": "",
+                    "SQL_PASSWORD": "",
+                    "SQL_HOST": "",
+                    "SQL_PORT": "",
+                    "DATABASE": ""
+                }
+            },
+            "command": "${command:python.interpreterPath}",
+            "args": [
+                "${workspaceFolder}/app/manage.py",
+                "collectstatic"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Django: Add Admin User",
+            "type": "process",
+            "options": {
+                "env": {
+                    "DEBUG": "1",
+                    "SECRET_KEY": "verysecretkey",
+                    "DJANGO_ALLOWED_HOSTS": "localhost 127.0.0.1 [::1]",
+                    "DJANGO_CSRF_TRUSTED_ORIGINS": "http://localhost:1337",
+                    "SQL_ENGINE": "django.db.backends.sqlite3",
+                    "SQL_DATABASE": "db.sqlite3",
+                    "SQL_USER": "",
+                    "SQL_PASSWORD": "",
+                    "SQL_HOST": "",
+                    "SQL_PORT": "",
+                    "DATABASE": "",
+                    "DJANGO_SUPERUSER_USERNAME": "admin",
+                    "DJANGO_SUPERUSER_PASSWORD": "admin",
+                    "DJANGO_SUPERUSER_EMAIL": "mail@example.de"
+                }
+            },
+            "command": "${command:python.interpreterPath}",
+            "args": [
+                "${workspaceFolder}/app/manage.py",
+                "createsuperuser",
+                "--noinput"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Start Debugging Instance",
+            "type": "process",
+            "command": "docker",
+            "args": [
+                "compose",
+                "-f",
+                "docker-compose.debug.yaml",
+                "up",
+                "-d",
+                "--build"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Stop Debugging Instance",
+            "type": "process",
+            "command": "docker",
+            "args": [
+                "compose",
+                "-f",
+                "docker-compose.debug.yaml",
+                "down"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Start Local Instance",
+            "type": "process",
+            "command": "docker",
+            "args": [
+                "compose",
+                "-f",
+                "docker-compose.local.yaml",
+                "up",
+                "-d",
+                "--build"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Stop Local Instance",
+            "type": "process",
+            "command": "docker",
+            "args": [
+                "compose",
+                "-f",
+                "docker-compose.local.yaml",
+                "down"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Make Migrations",
+            "type": "process",
+            "command": "docker",
+            "args": [
+                "compose",
+                "exec",
+                "app",
+                "python",
+                "manage.py",
+                "makemigrations"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Migrate",
+            "type": "process",
+            "command": "docker",
+            "args": [
+                "compose",
+                "exec",
+                "app",
+                "python",
+                "manage.py",
+                "migrate"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Open Shell",
+            "type": "process",
+            "command": "docker",
+            "args": [
+                "compose",
+                "exec",
+                "app",
+                "python",
+                "manage.py",
+                "shell"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Collectstatic",
+            "type": "process",
+            "command": "docker",
+            "args": [
+                "compose",
+                "exec",
+                "app",
+                "python",
+                "manage.py",
+                "collectstatic",
+                "--noinput"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Docker: Add admin",
+            "type": "process",
+            "options": {
+                "env": {
+                    "DJANGO_SUPERUSER_USERNAME": "admin",
+                    "DJANGO_SUPERUSER_PASSWORD": "admin",
+                    "DJANGO_SUPERUSER_EMAIL": "mail@example.de"
+                }
+            },
+            "command": "docker",
+            "args": [
+                "compose",
+                "exec",
+                "app",
+                "python",
+                "manage.py",
+                "createsuperuser"
+            ],
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Frontend: Build",
+            "type": "process",
+            "command": "npm",
+            "args": [
+                "run",
+                "build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/frontend"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Frontend: Build Bastipano",
+            "type": "process",
+            "command": "npm",
+            "args": [
+                "run",
+                "publish:bastipano"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/frontend"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Frontend: Build GalleryDrop",
+            "type": "process",
+            "command": "npm",
+            "args": [
+                "run",
+                "publish:gallerydrop"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/frontend"
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared",
+                "showReuseMessage": true,
+                "clear": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+name: Test Deployment
+run-name: ${{ gitea.actor }} is deploying 'dev' to Test
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+jobs:
+  run_pull:
+    name: run Pull and Startup
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: run ssh - Pull and Startup
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.SSH_HOST_PHOTOGRAPHERS_DEV }}
+        username: ${{ secrets.ACTRUNNER_USER }}
+        key: ${{ secrets.ACTRUNNER_KEY }}
+        script: |
+          cd ${{ vars.WORK_DIR_PHOTOGRAPHERS_DEV }}
+          docker compose -f "docker-compose.prod.yaml" down
+          git checkout dev
+          git pull
+          docker compose -f "docker-compose.prod.yaml" up -d --build

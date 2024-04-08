@@ -1,0 +1,21 @@
+{% load static cms_tags menu_tags sekizai_tags %}
+{% addtoblock "css" %}
+    <link href="{% static 'moderngallery/css/Navbar.css' %}" rel="stylesheet" />
+{% endaddtoblock %}
+{% addtoblock "js" %}
+{% if instance.animated %}
+    <script src="{% static 'moderngallery/js/NavbarShrink.js' %}"></script>
+{% endif %}
+    <script src="{% static 'moderngallery/js/Navbar.js' %}"></script>
+{% endaddtoblock %}
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top{% if not instance.animated %} navbar-shrink{% endif %}" id="mainNav">
+    <div class="container px-5">
+        <a class="navbar-brand" href="/"><div>{{ instance.pageTitle }}</div></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                {% show_menu 0 100 100 100 'modernbusiness/particles/menu.html' %}
+            </ul>
+        </div>
+    </div>
+</nav>

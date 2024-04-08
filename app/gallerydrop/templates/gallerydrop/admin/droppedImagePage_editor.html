@@ -1,0 +1,70 @@
+{% extends 'admin/base_site.html' %}
+{% load static i18n admin_urls %}
+
+{% block extrastyle %}
+    <link href="{% static 'modules/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'gallerydrop/css/Gallerydrop.css' %}" rel="stylesheet" />
+    <link href="{% static 'modules/lightbox2/css/lightbox.min.css' %}" rel="stylesheet" />
+    
+    <script src="{% static 'modules/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'modules/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'modules/sortablejs/sortable.min.js' %}"></script>
+    <script src="{% static 'modules/jquery-sortablejs/jquery-sortable.js' %}"></script>
+    <script src ="{% static 'gallerydrop/admin/js/GallerydropAdmin.js' %}"></script>
+    <script>
+        const IMAGE_PAGE = (JSON.parse("{{ object.get_data_as_json|escapejs }}"));
+        IMAGE_PAGE["images"] = [];
+        {% for droppedImage in object.images.all %}
+            IMAGE_PAGE["images"].push(JSON.parse("{{ droppedImage.get_data_as_json|escapejs }}"));
+        {% endfor %}
+        const CONFIG = {
+            csrf_token: "{{ csrf_token }}",
+            edit_key: "{{ object.key }}",
+            urls: {
+                requestImagePage: "{% url 'api_gallerydrop_droppedimagepage_request' '__PK__' %}",
+                requestImage: "{% url 'api_gallerydrop_droppedimage_request' '__PK__' %}"
+            },
+            html_strings: {
+                saveButton: "#savebutton",
+                sendButton: "#sendbutton",
+                sendButtonConfirmed: "#sendbuttonconfirmed",
+                sendConfirmModal: "#sendingConfirmationModal",
+                gallery: "#gallery",
+                editedMsg: "#editedmsg",
+                countMsg: ".countmsg",
+                imageFilter: "#imagefilter"
+            }
+        };
+    </script>
+
+    <script src="{% static 'modules/lightbox2/js/lightbox.min.js' %}"></script>
+    <script>
+    lightbox.option({
+        'imageFadeDuration': 1000,
+        'wrapAround': true,
+        'alwaysShowNavOnTouchDevices': true,
+        'disableScrolling': true,
+        'wrapAround': true,
+        'albumLabel': "Bild %1 von %2",
+    })
+    </script>
+{% endblock %}
+
+{% block content %}
+    <h2>GalleryDrop Editor</h2>
+    <p>Benutzersicht:</p>
+    <div class="container-fluid border border-info">
+        {% include '../Gallerydrop.html' %}
+    </div>
+    
+    
+{% endblock %}    
+
+{% block breadcrumbs %}
+    <div class="breadcrumbs">
+        <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+        &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+        &rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+        &rsaquo; {{ object }}
+    </div>
+{% endblock %}

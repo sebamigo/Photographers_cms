@@ -1,0 +1,13 @@
+{% load static cms_tags menu_tags sekizai_tags %}
+{% addtoblock "css" %}
+    <link href="{% static 'moderngallery/css/PortfolioRow.css' %}" rel="stylesheet" />
+{% endaddtoblock %}
+<a class="text-decoration-none link-dark col py-2 mb-5 h-100 rounded-3 zoomable" href="{{ instance.internal_link.get_absolute_url }}">
+    <div class="feature text-white rounded-3 mb-3">
+        {% for plugin in instance.child_plugin_instances %}
+            {% render_plugin plugin %}
+        {% endfor %}
+    </div>
+    <h2 class="h5">{{ instance.title }}</h2>
+    <p class="mb-0">{{ instance.text }}</p>
+</a>

@@ -1,0 +1,46 @@
+{% load sekizai_tags static %}
+{% addtoblock "css" %}
+    <link href="{% static 'moderngallery/css/PortfolioPage.css' %}" rel="stylesheet" />
+    <link href="{% static 'modules/lightbox2/css/lightbox.min.css' %}" rel="stylesheet" />
+{% endaddtoblock %}
+
+{% addtoblock "js" %}
+    <script src="{% static 'modules/lightbox2/js/lightbox.min.js' %}"></script>
+    <script>
+    lightbox.option({
+        'imageFadeDuration': 1000,
+        'wrapAround': true,
+        'alwaysShowNavOnTouchDevices': true,
+        'disableScrolling': true,
+        'wrapAround': true,
+        'albumLabel': "Bild %1 von %2",
+    })
+    </script>
+{% endaddtoblock %}
+
+<a 
+    {% if instance.image %}
+        href="{{ instance.image.url }}"
+    {% else %}
+        href="https://dummyimage.com/600x350/ced4da/6c757d"
+    {% endif %}
+   data-lightbox="roadtrip"
+   data-bs-interval="10000"
+   {% if instance.active_image %}
+        class="carousel-item active"
+   {% else %}
+        class="carousel-item"
+   {% endif %}
+   >
+    <img
+    {% if instance.image %}
+        src="{{ instance.image.url }}"
+    {% else %}
+        src="https://dummyimage.com/600x350/ced4da/6c757d"
+    {% endif %}
+        class="d-block w-100 image-full rounded-3"
+        width="800"
+        height="{{ instance.image_height }}"
+        alt="..."
+    />
+</a>

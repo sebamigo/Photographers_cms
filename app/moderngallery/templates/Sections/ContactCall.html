@@ -1,0 +1,50 @@
+{% load static cms_tags sekizai_tags crispy_forms_tags %}
+{% addtoblock "css" %}
+    <link href="{% static 'moderngallery/css/CallToAction.css' %}" rel="stylesheet" />
+{% endaddtoblock %}
+{% addtoblock "js" %}
+    <script>
+        const SENDING_MESSAGE = "{{ instance.sending_message }}";
+        const MESSAGE_VALID = "{{ instance.message_valid }}";
+        const MESSAGE_INVALID = "{{ instance.message_invalid }}";
+        const CSRF_TOKEN = '{{ csrf_token }}';
+        const REQUEST_CONTACT_URL = "{% url 'requestContactCall' %}";
+        const REQUEST_CONTACT_INFO_URL = "{% url 'requestContactCallInformation' %}";
+    </script>
+    <script src ="{% static 'moderngallery/js/ContactCall.js' %}"></script>
+{% endaddtoblock %}
+<div id="call_to_action" class="container-sm px-sm-5 my-5">
+    <aside class="bg-primary bg-gradient rounded-3 p-4 p-sm-5 mt-5 call-to-action">
+        <div class="mb-5">
+            <div class="fs-3 fw-bold text-white">{{ instance.title }}</div>
+            <div class="text-white-50">{{ instance.text }}</div>
+        </div>
+        <div class="row text-start">
+            <form onkeypress="return event.keyCode != 13" class="col-12 col-xl-6 mb-4 mb-xl-0">
+                <div class="input-group mb-3">
+                    <span class="input-group-text border-white text-white bg-primary" id="basic-addon1">📞</span>
+                    <div id="output-number" class="form-control text-break blur unselectable">01234567891011</div>
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text border-white text-white bg-primary" id="basic-addon1">✉️</span>
+                    <div id="output-mail" class="form-control text-break blur unselectable">nnel@enoxamIel.com</div>
+                </div>
+                <div class="input-mail">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" tabindex="-1" autocomplete="nope" />
+                </div>
+                {% crispy InfoForm %}
+            </form>
+            <form class="col-12 col-xl-6">
+                <p id="input-response" class="text-white text-center mb-2" style="display: none;"></p>
+                <div id="input-form">
+                    <div class="input-mail">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" tabindex="-1" autocomplete="nope" />
+                    </div>
+                    {% crispy MessageForm %}
+                </div>
+            </form>
+        </div>
+    </aside>
+</div>

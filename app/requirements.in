@@ -1,0 +1,11 @@
+djangocms-frontend[cms-4]
+djangocms-versioning
+djangocms-alias
+psycopg2-binary
+gunicorn
+requests
+django-simple-captcha
+django-honeypot
+django-crispy-forms
+crispy-bootstrap5
+djangocms-video

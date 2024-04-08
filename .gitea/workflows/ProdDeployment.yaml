@@ -1,0 +1,25 @@
+name: Test Deployment
+run-name: ${{ gitea.actor }} is deploying 'master' to Prod
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+jobs:
+  run_pull:
+    name: run Pull and Startup
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: run ssh - Pull and Startup
+      uses: appleboy/ssh-action@v1.0.3
+      with:
+        host: ${{ secrets.SSH_HOST_PHOTOGRAPHERS_PROD }}
+        username: ${{ secrets.ACTRUNNER_P_USER }}
+        key: ${{ secrets.ACTRUNNER_P_KEY }}
+        script: |
+          cd ${{ vars.WORK_DIR_PHOTOGRAPHERS_PROD }}
+          docker compose -f "docker-compose.prod.yaml" down
+          git checkout master
+          git pull
+          docker compose -f "docker-compose.prod.yaml" up -d --build

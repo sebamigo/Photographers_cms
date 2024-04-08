@@ -1,0 +1,41 @@
+{% extends './Base.html' %}
+{% load cms_tags menu_tags sekizai_tags djangocms_alias_tags %}
+{% load static %}
+
+{% block "page_attributes" %}
+  <link rel="icon" type="image/x-icon" href="{% static '/assets/favicon.png' %}" />
+  <meta name="description" content="{% page_attribute 'meta_description' %}" />
+  <title>{% page_attribute 'page_title' %}</title>
+{% endblock %}
+
+{% block "extended_css" %}
+    <link href="{% static 'modernbusiness/css/subpage.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block header %}
+    {% static_alias 'header_subpage' %}
+{% endblock header %}
+
+{% block main %}
+<article>
+    <div class="py-5">
+        {% include './parts/blogPostA/brand.html' %}
+    </div>
+    <section>
+        <div class="py-5">
+            {% placeholder blogpost_image_long_part_1 %}
+        </div>
+        <div class="container px-sm-6 my-5">
+            {% placeholder blogpost_content_part_1 %}
+        </div>
+    </section>
+    <section>
+        <div class="py-5">
+            {% placeholder blogpost_image_long_part_2 %}
+        </div>
+        <div class="container my-5">
+            {% placeholder blogpost_content_part_2 %}
+        </div>
+    </section>
+</article>
+{% endblock main %}

@@ -1,0 +1,45 @@
+{% load static cms_tags sekizai_tags %}
+{% addtoblock "css" %}
+    <link href="{% static 'moderngallery/css/PortfolioRow.css' %}" rel="stylesheet" />
+{% endaddtoblock %}
+<div class="row">
+    <div class="col-xs-12 col-sm-4">
+        <div class="container my-2 d-flex position-relative align-items-end bg-image-portfolio-item rounded-3 zoomable"
+        {% if instance.small_1_image %}
+            style="background-image: url('{{ instance.small_1_image.url }}'); height: 200px;"
+        {% else %}
+            style="background-image: url('https://dummyimage.com/300x200/ced4da/6c757d'); height: 200px;"
+        {% endif %}
+        >
+            <a class="text-decoration-none link-dark stretched-link" href="{{ instance.small_1_internal_link.get_absolute_url }}">
+                <p class="px-4 bg-dark text-primary">{{ instance.small_1_title }}</p>
+            </a>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-4">
+        <div class="container my-2 d-flex position-relative align-items-end bg-image-portfolio-item rounded-3 zoomable"
+        {% if instance.small_2_image %}
+            style="background-image: url('{{ instance.small_2_image.url }}'); height: 200px;"
+        {% else %}
+            style="background-image: url('https://dummyimage.com/300x200/ced4da/6c757d'); height: 200px;"
+        {% endif %}
+        >
+            <a class="text-decoration-none link-dark stretched-link" href="{{ instance.small_2_internal_link.get_absolute_url }}">
+                <p class="px-4 bg-dark text-primary">{{ instance.small_2_title }}</p>
+            </a>
+        </div>
+    </div>
+    <div class="col-xs-12 col-sm-4">
+        <div class="container my-2 d-flex position-relative align-items-end bg-image-portfolio-item rounded-3 zoomable"
+        {% if instance.small_3_image %}
+            style="background-image: url('{{ instance.small_3_image.url }}'); height: 200px;"
+        {% else %}
+            style="background-image: url('https://dummyimage.com/300x200/ced4da/6c757d'); height: 200px;"
+        {% endif %}
+        >
+            <a class="text-decoration-none link-dark stretched-link" href="{{ instance.small_3_internal_link.get_absolute_url }}">
+                <p class="px-4 bg-dark text-primary">{{ instance.small_3_title }}</p>
+            </a>
+        </div>
+    </div>
+</div>

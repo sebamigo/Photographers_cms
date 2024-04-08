@@ -1,0 +1,31 @@
+# pull official base image
+FROM python:3.11.4-slim-buster
+
+# set work directory
+WORKDIR /usr/src/app
+
+# set environment variables
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+
+# install system dependencies
+RUN apt-get update && apt-get install -y netcat
+RUN apt-get install -y libz-dev libjpeg-dev libfreetype6-dev python-dev
+
+# install dependencies
+RUN pip install --upgrade pip
+COPY ./app/requirements.txt .
+RUN pip install -r requirements.txt
+RUN pip install debugpy
+# copy entrypoint.sh
+COPY ./app/entrypoint.sh .
+RUN sed -i 's/\r$//g' /usr/src/app/entrypoint.sh
+RUN chmod +x /usr/src/app/entrypoint.sh
+
+# copy project
+COPY ./app .
+# copy frontend
+COPY ./frontend/dist ./../frontend
+
+
+ENTRYPOINT ["/usr/src/app/entrypoint.sh"]

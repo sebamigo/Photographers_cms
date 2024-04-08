@@ -1,0 +1,31 @@
+{% load static cms_tags sekizai_tags %}
+<section>
+    <div class="container px-5">
+        <div class="row gx-5 align-items-center">
+            <div class="col-lg-6 order-lg-1">
+                <div class="p-5">
+                    <img class="img-fluid mx-auto d-block rounded-circle"
+                    {% if instance.picture %}
+                        src="{{ instance.picture.url }}"
+                    {% else %}
+                        src="https://dummyimage.com/200x200/ced4da/6c757d"
+                    {% endif %}
+                    alt="..." />
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-2">
+                <div class="p-5">
+                    {% if instance.title %}
+                        <h2 class="display-6">{{ instance.title }}</h2>
+                    {% endif %}
+                    {% if instance.summary %}
+                        <p>{{ instance.summary }}</p>
+                    {% endif %}
+                    {% for plugin in instance.child_plugin_instances %}
+                        {% render_plugin plugin %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

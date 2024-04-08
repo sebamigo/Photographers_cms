@@ -1,0 +1,46 @@
+{% load static cms_tags sekizai_tags %}
+{% addtoblock "css" %}
+<link href="{% static 'moderngallery/css/FullWidthImage.css' %}" rel="stylesheet" />
+    <link href="{% static 'moderngallery/css/PortfolioRow.css' %}" rel="stylesheet" />
+    <link href="{% static 'moderngallery/css/PortfolioPage.css' %}" rel="stylesheet" />
+    <link href="{% static 'modules/lightbox2/css/lightbox.min.css' %}" rel="stylesheet" />
+{% endaddtoblock %}
+
+{% addtoblock "js" %}
+    <script src="{% static 'modules/lightbox2/js/lightbox.min.js' %}"></script>
+    <script>
+    lightbox.option({
+        'imageFadeDuration': 1000,
+        'wrapAround': true,
+        'alwaysShowNavOnTouchDevices': true,
+        'disableScrolling': true,
+        'wrapAround': true,
+        'albumLabel': "Bild %1 von %2",
+    })
+    </script>
+{% endaddtoblock %}
+<section>
+    <div class="py-5 bg-image-full d-flex position-relative"
+    {% if instance.picture %}
+        style="background-image: url('{{ instance.picture.url }}')"
+    {% else %}
+        style="background-image: url('https://dummyimage.com/800x1000/ced4da/6c757d')"
+    {% endif %}
+    >
+        {% for plugin in instance.child_plugin_instances %}
+            {% render_plugin plugin %}
+        {% endfor %}
+        <div style="height: 20rem"></div>
+
+        {% if instance.clickable %}
+            <a class="text-decoration-none link-dark stretched-link"
+            {% if instance.picture %}
+                href="{{ instance.picture.url }}"
+            {% else %}
+                href="https://dummyimage.com/800x1000/ced4da/6c757d"
+            {% endif %}
+                data-lightbox="image-{{ instance.id }}">
+            </a>
+        {% endif %}
+    </div>
+</section>

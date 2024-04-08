@@ -1,0 +1,35 @@
+{% load sekizai_tags static %}
+{% addtoblock "css" %}
+    <link href="{% static 'moderngallery/css/BlogpostPreview.css' %}" rel="stylesheet" />
+{% endaddtoblock %}
+<div class="col-lg-4 mb-5">
+    <div class="zoomable card shadow border border-2 border-dark {% if instance.background_color == 'BL' %}bg-dark{% endif %}"
+        {% if instance.rounded_borders is not True %}
+            style="border-radius: 0 !important;"
+        {% endif %}
+    >
+        <img class="card-img-top"
+        {% if instance.picture %}
+            src="{{ instance.picture.url }}"
+        {% else %}
+            src="https://dummyimage.com/600x350/ced4da/6c757d"
+        {% endif %}
+            alt="..."
+            style="border-radius: 0 !important;"
+        />
+        <div class="card-body p-4">
+            <div class="badge bg-primary bg-gradient rounded-pill mb-2">{{ instance.tag1_text }}</div>
+            <a class="text-decoration-none link-dark stretched-link" href="{{ instance.internal_link.get_absolute_url }}"><h5 class="card-title mb-3 text-primary">{{ instance.title }}</h5></a>
+            <p class="card-text mb-0 text-primary">{{ instance.summary }}</p>
+        </div>
+        <div class="card-footer p-4 pt-0 bg-transparent border-top-0">
+            <div class="d-flex align-items-end justify-content-between">
+                <div class="d-flex align-items-center">
+                    <div class="small">
+                        <div class="text-primary">{{ instance.publish_date }} &middot; {{ instance.time_to_read }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

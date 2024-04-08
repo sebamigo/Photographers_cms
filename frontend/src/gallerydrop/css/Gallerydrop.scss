@@ -1,0 +1,72 @@
+@import "../../../node_modules/bootstrap-icons/font/bootstrap-icons.min.css";
+
+#gallery {
+    width: 75vw;
+    margin: 20px auto;
+}
+
+.gallerydrop-figure {
+    margin: 10px;
+    padding: 0px;
+    position: relative;
+}
+
+.gallerydrop-figure .gallerydrop-img {
+    width: 100%;
+}
+
+.gallerydrop-img {
+    padding: 0px;
+    box-shadow: 0px 0px 3px #ccc;
+    position: relative;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.colorturn {
+    filter: hue-rotate(330deg) saturate(0.8);
+}
+
+.gallerydrop-figcaption {
+    background-color: rgba(255, 255, 255, 0.5);
+    width: 100%;
+    text-align: center;
+    color: #5e423f;
+    z-index: 1;
+    padding: 9px 0px 11px 0px;
+    text-transform: uppercase;
+    font-size: 1vw;
+    position: absolute;
+    bottom: 6px;
+}
+
+.handle {
+    cursor: move;
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+}
+
+.gallerydrop .btn {
+    color:  var(--bs-btn-color) !important;
+    background-color: var(--bs-btn-bg) !important;
+}
+
+.gallerydrop .btn.active {
+    color: var(--bs-btn-active-color) !important;
+    background-color: var(--bs-btn-active-bg) !important;
+    border-color: var(--bs-btn-active-border-color) !important;
+}
+
+.card-footer {
+    background-color: #ffffff00;
+    border-top: none;
+}
+
+.control {
+    margin-bottom: 20px;
+    padding: 25px 25px;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 5px 0 rgba(0,0,0,.2);
+}

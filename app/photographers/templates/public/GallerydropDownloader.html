@@ -1,0 +1,40 @@
+{% extends 'gallerydrop/public/ImagePackageDownloader.html' %}
+{% load static cms_tags djangocms_alias_tags %}
+
+{% block "gp_page_attributes" %}
+    {{ block.super }}
+{% endblock %}
+
+{% block "gp_css" %}
+    {{ block.super }}
+    <link href="{% static 'modernbusiness/css/subpage.css' %}" rel="stylesheet" />
+    <link href="{% static 'modernbusiness/css/styles.css' %}" rel="stylesheet" />
+    <link href="{% static 'modernbusiness/css/custom.css' %}" rel="stylesheet" />
+    <link href="{% static 'modernbusiness/css/fonts.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block "gp_js" %}
+    {{ block.super }}
+{% endblock %}
+
+{% block gp_header %}
+    {{ block.super }}
+    {% static_alias 'header_subpage' %}
+{% endblock %}
+
+{% block gp_footer %}
+    {{ block.super }}
+    {% static_alias 'footer' %}
+{% endblock %}
+
+{% block gp_main %}
+    {{ block.super }}
+    {% if object.show_call_to_review %}
+    <div class="container mb-4">
+        <hr/>
+        <h5>{{ object.call_to_review_title }}</h5>
+        <p>{{ object.call_to_review_text }}</p>
+        <a id="review" href="https://g.page/r/Cfd_ihSLz336EBM/review" class="btn btn-primary">Bewerten</a>
+    </div>
+    {% endif %}
+{% endblock %}

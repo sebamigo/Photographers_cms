@@ -1,0 +1,17 @@
+.zoomable {
+    transition: transform .1s;
+  }
+  
+.zoomable:hover {
+    -ms-transform: scale(1.005); /* IE 9 */
+    -webkit-transform: scale(1.005); /* Safari 3-8 */
+    transform: scale(1.005);
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+.bg-image-portfolio-item {
+  background-repeat: no-repeat;
+  background-attachment: scroll;
+  background-position: center;
+  background-size: cover;
+}

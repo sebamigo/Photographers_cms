@@ -1,0 +1,117 @@
+{% extends 'admin/base_site.html' %}
+{% load static i18n admin_urls %}
+
+{% block extrastyle %}
+    <link href="{% static 'modules/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" />
+    <link href="{% static 'modules/pannellum/pannellum.css' %}" rel="stylesheet" />
+    <link href="{% static 'bastipano/css/panorama.css' %}" rel="stylesheet" />
+    
+    <script src="{% static 'modules/jquery/jquery.min.js' %}"></script>
+    <script src ="{% static 'bastipano/admin/js/BastipanoAdmin.js' %}"></script>
+    <script>
+        const PANORAMA = (JSON.parse("{{ object.get_data_as_json|escapejs }}"));
+        PANORAMA["panoramaRooms"] = [];
+        {% for room in object.panorama_rooms.all %}
+            var room = JSON.parse("{{ room.get_data_as_json|escapejs }}");
+            room["panoramaHotSpots"] = [];
+            {% for hotspot in room.hotspots.all %}
+                room["panoramaHotSpots"].push(JSON.parse("{{ hotspot.get_data_as_json|escapejs }}"));
+            {% endfor %}
+            PANORAMA["panoramaRooms"].push(room);
+        {% endfor %}
+        const ADMIN_CONFIG = {
+            csrf_token: "{{ csrf_token }}",
+            urls: {
+                add_hotspot: "{% url 'api_bastipano_panoramahotspotmodel_add' %}",
+                change_hotspot: "{% url 'api_bastipano_panoramahotspotmodel_change' '__PK__' %}",
+                change_panorama: "{% url 'admin:bastipano_panoramamodel_change' object.id %}",
+                change_panoramaroom_offset: "{% url 'api_bastipano_panoramaroommodel_change_northoffset' '__PK__' %}",
+                change_panoramaroom_start: "{% url 'api_bastipano_panoramaroommodel_change_start' '__PK__' %}",
+            },
+            html_strings: {
+                preview_container: "#preview_hotspot",
+                hotSpot_config_container: "#hotspot_data",
+            }
+        };
+        const PANORAMA_CONFIG = {
+            html_strings: {
+                titleBar_container: "#titleBar",
+                scenelist_container: "#sceneList",
+                scenelist_toggle: "#sceneListToggle",
+                fullscreen_toggle: "#fullscreenToggle",
+            }
+        }
+    </script>
+{% endblock %}
+
+{% block content %}
+    <h2>Panorma Editor</h2>
+    <div class="row">
+        <div class="col-lg-12 col-xl-8">
+            <div class="container">
+                <div class="bastipano">
+                    <div id="panorama" style="height:{{ object.height }}px">
+                        <div id="sceneList" class="">
+                            <ul class="scenes">
+                            </ul>
+                        </div>
+                        <a href="javascript:void(0)" id="sceneListToggle" class="">
+                            <img class="icon off" src="{% static 'assets/expand.png' %}">
+                            <img class="icon on" src="{% static 'assets/collapse.png' %}">
+                        </a>
+                        <div id="titleBar">
+                            <h1 class="sceneName pt-2"></h1>
+                        </div>
+                        <a href="javascript:void(0)" id="fullscreenToggle">
+                            <img class="icon off" src="{% static 'assets/fullscreen.png' %}">
+                            <img class="icon on" src="{% static 'assets/windowed.png' %}">
+                        </a>
+                        <div id="cursor"></div>
+                    </div>
+                </div>
+                <div class="container panorama-control p-3">
+                    <div class="row">
+                        <div class="col-6">
+                            <h3 class="py-2">Control</h3>
+                            <button id="add_hotspot_room_link" type="button" class="my-1 btn btn-primary">Raum Link hinzufügen</button> <br/>
+                            <button id="add_hotspot" type="button" class="my-1 btn btn-primary">Hotspot hinzufügen</button> <br/>
+                            <button id="set_start" type="button" class="my-1 btn btn-primary">Startpunkt setzen</button> <br/>
+                            <button id="set_north" type="button" class="my-1 btn btn-primary">Norden setzen</button> <br/>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="py-2">Configuration</h3>
+                            <div id="hotspot_data">
+                            </div>
+                        </div>
+                        <div class="col-2">
+                            <h3 class="py-2 text-center">Preview</h3>
+                            <div id="preview_hotspot" class="d-flex justify-content-center"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12 col-xl-4">
+            <div class="container">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <input type="hidden" name="data" id="data" value="Test Data">
+                    <div class="d-flex justify-content-between">
+                        <input type="submit" value="Save">
+                        <a href="{% url 'admin:bastipano_panoramamodel_change' object.id %}" class="btn btn-lg btn-primary d-flex align-items-center" role="button">Edit More</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}    
+
+{% block breadcrumbs %}
+    <div class="breadcrumbs">
+        <a href="{% url 'admin:index' %}">{% translate 'Home' %}</a>
+        &rsaquo; <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a>
+        &rsaquo; <a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a>
+        &rsaquo; {{ object }}
+    </div>
+{% endblock %}

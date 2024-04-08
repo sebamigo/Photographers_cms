@@ -1,0 +1,85 @@
+{% load static cms_tags menu_tags sekizai_tags %}
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        {% block "gp_page_attributes" %}
+        <meta charset="utf-8" />
+        <title>GalleryDrop - {{ object.title }}</title>
+        <meta name="format-detection" content="telephone=no"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="author" content="Eva Goebel (Göbel)/ Fotografin" />
+        <link rel="icon" href="{% static 'assets/FaviconGallerydrop.ico' %}" type="image/x-icon">
+        {% endblock %}
+        {% block "gp_css" %}
+        <link href="{% static 'modules/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" />
+        <link href="{% static 'gallerydrop/css/Gallerydrop.css' %}" rel="stylesheet" />
+        <link href="{% static 'gallerydrop/css/GallerydropExt.css' %}" rel="stylesheet" />
+        <link href="{% static 'modules/lightbox2/css/lightbox.min.css' %}" rel="stylesheet" />
+        {% endblock %}
+        {% render_block "css" %}
+    </head> 
+
+    <body class="d-flex flex-column h-100">
+        <header>
+            {% cms_toolbar %}
+            {% block gp_header %}
+            {% endblock %}
+        </header>
+        <main>
+            {% block gp_main %}
+                <div class="container-fluid">
+                    {% include '../Gallerydrop.html' %}
+                </div>
+            {% endblock %}
+        </main>
+        <footer>
+            {% block gp_footer %}
+            {% endblock %}
+        </footer>
+        {% block "gp_js" %}
+        <script src="{% static 'modules/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+        <script src="{% static 'modules/jquery/jquery.min.js' %}"></script>
+        <script src="{% static 'modules/sortablejs/sortable.min.js' %}"></script>
+        <script src="{% static 'modules/jquery-sortablejs/jquery-sortable.js' %}"></script>
+
+        <script src="{% static 'modules/lightbox2/js/lightbox.min.js' %}"></script>
+
+        <script src ="{% static 'gallerydrop/js/Gallerydrop.js' %}"></script>
+        <script>
+            const IMAGE_PAGE = (JSON.parse("{{ object.get_data_as_json|escapejs }}"));
+            IMAGE_PAGE["images"] = [];
+            {% for droppedImage in object.images.all %}
+                IMAGE_PAGE["images"].push(JSON.parse("{{ droppedImage.get_data_as_json|escapejs }}"));
+            {% endfor %}
+            const CONFIG = {
+                csrf_token: "{{ csrf_token }}",
+                edit_key: "{{ edit_key }}",
+                urls: {
+                    requestImagePage: "{% url 'api_gallerydrop_droppedimagepage_request' '__PK__' %}",
+                    requestImage: "{% url 'api_gallerydrop_droppedimage_request' '__PK__' %}"
+                },
+                html_strings: {
+                    saveButton: "#savebutton",
+                    sendButton: "#sendbutton",
+                    sendButtonConfirmed: "#sendbuttonconfirmed",
+                    sendConfirmModal: "#sendingConfirmationModal",
+                    gallery: "#gallery",
+                    editedMsg: "#editedmsg",
+                    countMsg: ".countmsg",
+                    imageFilter: "#imagefilter"
+                }
+            };
+            lightbox.option({
+                'imageFadeDuration': 1000,
+                'wrapAround': true,
+                'alwaysShowNavOnTouchDevices': true,
+                'disableScrolling': true,
+                'wrapAround': true,
+                'albumLabel': "Bild %1 von %2",
+            });
+        </script>
+        {% endblock %}
+        {% render_block "js" %}
+    </body>
+</html>

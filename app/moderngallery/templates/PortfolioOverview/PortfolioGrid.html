@@ -1,0 +1,14 @@
+{% load cms_tags sekizai_tags %}
+<section class="py-5">
+    <div class="container px-5 my-5">
+        <div class="text-center mb-5">
+            <h1 class="fw-bolder">{{ instance.title }}</h1>
+            <p class="lead fw-normal text-muted mb-0">{{ instance.subtitle }}</p>
+        </div>
+        <div class="row gx-5">
+            {% for plugin in instance.child_plugin_instances %}
+                {% render_plugin plugin %}
+            {% endfor %}
+        </div>
+    </div>
+</section>

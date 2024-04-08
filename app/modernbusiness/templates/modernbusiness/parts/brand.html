@@ -1,0 +1,23 @@
+{% load cms_tags sekizai_tags %}
+<div class="masthead" style="background-image: url({{ request.current_page.backgroundimageextension.backgroundImage.url }});">
+    <div class="container px-5">
+        <div class="row gx-5 align-items-center justify-content-center">
+            <div class="col-lg-8 col-xl-7 col-xxl-6">
+                <div class="my-5 text-center text-xl-start">
+                    <div class="display-5 fw-bolder text-white mb-2">
+                        {% placeholder "brand_title" %}
+                    </div>
+                    <div class="lead fw-normal text-white-50 mb-4">
+                        {% placeholder "brand_subtitle" %}
+                    </div>
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-xl-start">
+                        {% placeholder "brand_elements_left" %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-5 col-xxl-6 d-none d-xl-block text-center">
+                {% placeholder "brand_elements_right" %}
+            </div>
+        </div>
+    </div>
+</div>

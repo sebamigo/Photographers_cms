@@ -1,0 +1,1 @@
+from .PanoramaHotSpot import PanoramaHotSpotEditForm
