@@ -1,5 +1,5 @@
 # pull official base image
-FROM python:3.11.4-slim-buster
+FROM python:3.11.4-slim
 
 # set work directory
 WORKDIR /usr/src/app
@@ -9,8 +9,8 @@ ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
 
 # install system dependencies
-RUN apt-get update && apt-get install -y netcat
-RUN apt-get install -y libz-dev libjpeg-dev libfreetype6-dev python-dev
+RUN apt-get update && apt-get install -y netcat-openbsd
+RUN apt-get install -y libz-dev libjpeg-dev libfreetype6-dev python3-dev
 
 # install dependencies
 RUN pip install --upgrade pip

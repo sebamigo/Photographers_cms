@@ -1,14 +1,35 @@
-# Django template for a new django CMS 4 project
+# Photographers CMS
 
-A Django template for a typical django CMS installation with no 
-special bells or whistles. It is supposed as a starting point 
-for new projects.
+Photographers CMS is a Django CMS-based tool for photographers.
 
-If you prefer a different set of template settings, feel free to 
-create your own templates by cloning this repo.
+It is a very early version and a leisure project, and still has a lot of room for improvement.
+
+It basically consists of various modules designed for photographers. It offers the following features:
+- Various CMS blocks: For building a simple website
+- BastiPano: Create and host 360-degree tours based on  [Pannellum](https://pannellum.org)
+- Gallerydrop: Image rating and feedback tool
+Espocrm Connector: Sample implementation for connecting  [EspoCRM](https://github.com/espocrm/espocrm) 
+
+
+## Get Started
+
+Install and run:
+1. Setup frontend:
+   ```
+   cd /frontend && npm install
+   npm run build
+   ```
+2. If necessary, make the .sh files executable
+   ```
+   chmod +x gallerydrop-build.sh bastipano-build.sh modernbusiness-build.sh moderngallery-build.sh
+   ```
+3. Run Docker
+   ```
+   cd .. && docker compose -f 'docker-compose.yaml' up -d --build
+   ```
+5. Open http://localhost:1337 and login with user: "admin" password: "admin"
 
 To install django CMS 4 by hand type the following commands:
-
 1. Create virtual environment and activate it
    ```
    python3 -m venv .venv
